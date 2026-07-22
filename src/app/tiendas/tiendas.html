@@ -1,0 +1,120 @@
+<main class="tienda-page">
+  <app-site-public-header />
+
+  <section class="tienda-section section-padding">
+    <div class="container">
+      <div class="button-row mb-4 text-center">
+        <button type="button" class="btn-go-back custom-btn custom-border-btn" (click)="goBack()">Regresar al directorio</button>
+      </div>
+
+      <article class="tienda-contenedor text-white">
+        <header class="tienda-header text-center">
+          <img [src]="tienda()?.logo" [alt]="'Logo de ' + tienda()?.nombre" class="tienda-logo img-fluid" width="180" />
+          <h1>{{tienda()?.nombre}}</h1>
+          <p class="tienda-ubicacion">📍 {{tienda()?.ubicacion}}</p>
+        </header>
+
+        <div class="tienda-card">
+          <section class="tienda-info row gx-5 gy-4">
+            <div class="col-12">
+              <div class="block-panel">
+                <p>{{tienda()?.descripcion}}</p>
+              </div>
+            </div>
+          </section>
+
+          <section class="tienda-horario-panel">
+            <div class="block-panel block-panel--horario">
+              <div class="horario-header">
+                <h2>Horario de Atención</h2>
+              </div>
+              <div class="horario-items">
+                <div class="horario-item">
+                  <span class="horario-label">Lun - Vie</span>
+                  <strong>{{tienda()?.horario1}}</strong>
+                </div>
+                <div class="horario-item">
+                  <span class="horario-label">Sáb</span>
+                  <strong>{{tienda()?.horario2}}</strong>
+                </div>
+                <div class="horario-item">
+                  <span class="horario-label">Dom</span>
+                  <strong>{{tienda()?.horario3}}</strong>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <app-generic-gallery [items]="tienda()?.imagenes!" [titulo]="'Galería'"></app-generic-gallery>
+
+           <!--app-generic-gallery [items]="tienda()?.promociones!" [titulo]="'Promociones'"></app-generic-gallery-->
+
+     
+
+          <section class="tienda-promociones mt-4">
+            <h2>Promociones</h2>
+            <div class="promociones-grid">
+              @for (promocion of tienda()?.promociones ?? []; track $index) {
+                <article class="promocion-card">
+                  <img [src]="promocion.src" [alt]="promocion.titulo" class="promocion-img" />
+                  <div class="promocion-text">
+                    <h3>{{promocion.titulo}}</h3>
+                    <p>{{promocion.descripcion}}</p>
+                    <p class="promocion-fecha">Válido: {{promocion.fechaInicio}} - {{promocion.fechaFin}}</p>
+                  </div>
+                </article>
+              }
+            </div>
+          </section>
+
+          <section class="tienda-galeria mt-4">
+            <h2>Galería de Productos</h2>
+            <div class="galeria-grid">
+              @for (item of tienda()?.imagenes ?? []; track $index) {
+                <img [src]="item.src" [alt]="item.alt" />
+              }
+            </div>
+          </section>
+
+          <section class="tienda-contacto mt-4">
+            <h2>Contacto</h2>
+            <div class="contact-bars">
+              <div class="contact-bar contact-bar--info">
+                <a class="contact-item" href="tel:{{tienda()?.telefono}}">
+                  <i class="bi bi-telephone-fill"></i>
+                  <span>{{tienda()?.telefono}}</span>
+                </a>
+                <a class="contact-item" href="mailto:{{tienda()?.email}}">
+                  <i class="bi bi-envelope-fill"></i>
+                  <span>{{tienda()?.email}}</span>
+                </a>
+              </div>
+
+              <div class="contact-bar contact-bar--social">
+                <a class="contact-item" href="https://facebook.com/{{tienda()?.facebook}}" target="_blank" rel="noopener">
+                  <i class="bi bi-facebook"></i>
+                  <span>Facebook</span>
+                </a>
+                <a class="contact-item" href="https://instagram.com/{{tienda()?.instagram}}" target="_blank" rel="noopener">
+                  <i class="bi bi-instagram"></i>
+                  <span>Instagram</span>
+                </a>
+                <a class="contact-item" href="https://twitter.com/{{tienda()?.twitter}}" target="_blank" rel="noopener">
+                  <i class="bi bi-twitter"></i>
+                  <span>Twitter</span>
+                </a>
+                <a class="contact-item" href="https://tiktok.com/@{{tienda()?.tiktok}}" target="_blank" rel="noopener">
+                  <i class="bi bi-tiktok"></i>
+                  <span>TikTok</span>
+                </a>
+              </div>
+            </div>
+          </section>
+        </div>
+      </article>
+    </div>
+  </section>
+
+  <app-site-public-footer />
+</main>
+
